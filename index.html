@@ -9,6 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/newyear.css">
 </head>
 <body class="">
   <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -161,6 +162,22 @@
       </main>
 
       <aside class="rail rail-right" aria-label="Buscas recentes">
+        <section class="panel ny" id="nyBox" aria-labelledby="nyTitle">
+          <div class="ny-top">
+            <h2 id="nyTitle">Contagem para 2027</h2>
+            <span class="ny-year" id="nyYear">2027</span>
+          </div>
+          <div class="ny-clock" role="timer">
+            <div class="ny-cell"><b id="nyD">00</b><i>dias</i></div>
+            <div class="ny-cell"><b id="nyH">00</b><i>horas</i></div>
+            <div class="ny-cell"><b id="nyM">00</b><i>min</i></div>
+            <div class="ny-cell"><b id="nyS">00</b><i>seg</i></div>
+          </div>
+          <p class="ny-hello" id="nyHello" hidden></p>
+          <p class="ny-note" id="nyNote"></p>
+          <button type="button" class="ny-replay" id="nyReplay" hidden>Ver os fogos de novo</button>
+        </section>
+
         <section class="panel" aria-labelledby="pulseTitle">
           <div class="rail-head">
             <h2 id="pulseTitle">Buscas recentes</h2>
@@ -211,7 +228,20 @@
     </div>
   </footer>
 
+  <div id="nyOverlay" class="ny-overlay" role="dialog" aria-modal="true" aria-labelledby="nyHelloBig" hidden>
+    <canvas id="nyCanvas" aria-hidden="true"></canvas>
+    <div class="ny-msg">
+      <p class="ny-small">Yahoo! Core deseja</p>
+      <h2 class="ny-hello-big" id="nyHelloBig">Feliz ano novo!</h2>
+      <p class="ny-year-big" id="nyBig">2027</p>
+    </div>
+    <div class="ny-actions">
+      <button type="button" id="nyClose">Fechar</button>
+    </div>
+  </div>
+
   <script src="app.js"></script>
   <script src="/base.js"></script>
+  <script src="/newyear.js"></script>
 </body>
 </html>

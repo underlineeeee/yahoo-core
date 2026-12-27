@@ -90,3 +90,11 @@ Projeto de fã, sem vínculo com o Yahoo.
 - Dificuldades: Iniciante, Fácil (padrão), Médio e Difícil. Os níveis foram suavizados.
 - Capturas: a peça comida se quebra em círculos que voam, com um anel de impacto.
 - Classificação dos lances (opção "Classificar lances"): `!!` Brilhante, ★ Melhor lance, ✓✓ Muito bom, ✓ Bom, `?!` Imprecisão, ⚠ Chance perdida, X Erro, XX Gafe. Aparece no lance, no selo do tabuleiro e no resumo do fim da partida. A análise roda em segundo plano (`chess-worker.js`) e compara o lance com o melhor da posição.
+
+
+## Contagem de ano novo
+
+`newyear.js` e `newyear.css` fazem a contagem até 1º de janeiro (no horário do visitante) e, na virada, abrem a tela **Feliz ano novo!** com fogos de artifício.
+
+- Testar a virada na hora: abra `/?ny=now`
+- Testar a contagem curta: `/?ny=15` (termina em 15 segundos)

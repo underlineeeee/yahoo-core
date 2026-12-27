@@ -1,0 +1,124 @@
+/* Contagem para o ano novo e tela de Feliz ano novo (fogos). Sempre escuro, nos dois temas. */
+
+.ny {
+  border-color: #2b0f4d;
+  background: radial-gradient(120% 90% at 50% 0%, #2a1050 0%, #120726 55%, #09030f 100%);
+  color: #fff;
+}
+.ny-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 9px 6px;
+  border-bottom: 1px solid #2f1655;
+}
+.ny-top h2 { margin: 0; color: #fff; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.ny-year { margin-left: auto; color: #c9a7ff; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+
+.ny-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding: 12px 9px 6px;
+}
+.ny-cell {
+  padding: 8px 0 6px;
+  border: 1px solid #3a1a66;
+  border-radius: 3px;
+  background: linear-gradient(#1b0b33, #0c0418);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  text-align: center;
+}
+.ny-cell b {
+  display: block;
+  color: #fff;
+  font: 700 25px/1 "Arial Black", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.5px;
+  text-shadow: 0 0 10px rgba(177, 108, 255, .85);
+}
+.ny-cell i {
+  display: block;
+  margin-top: 4px;
+  color: #b79ae0;
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.ny-note { margin: 0; padding: 4px 9px 11px; color: #a58bcb; font-size: 11px; text-align: center; }
+.ny-replay {
+  display: block;
+  margin: 0 auto 12px;
+  padding: 5px 14px;
+  border: 1px solid #7b3fd6;
+  border-radius: 3px;
+  background: linear-gradient(#8a45e6, #5a1fb0);
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ny-replay:hover { background: linear-gradient(#9b5bf0, #6a2cc4); }
+.ny.is-done .ny-clock { display: none; }
+.ny.is-done .ny-top { border-bottom-color: #3d1d6e; }
+.ny-hello { margin: 0; padding: 14px 9px 4px; color: #ffe27a; font: italic 900 22px/1.1 "Arial Black", Arial, sans-serif; text-align: center; text-shadow: 0 0 14px rgba(255, 190, 60, .5); }
+
+/* tela cheia */
+.ny-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(120% 100% at 50% 100%, #2b0b55 0%, #0f0420 55%, #05010b 100%);
+  animation: ny-fade .6s ease both;
+}
+.ny-overlay[hidden] { display: none; }
+@keyframes ny-fade { from { opacity: 0; } to { opacity: 1; } }
+#nyCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ny-msg { position: relative; z-index: 1; max-width: 92vw; text-align: center; pointer-events: none; }
+.ny-small { margin: 0 0 6px; color: #d8c2ff; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; }
+.ny-hello-big {
+  margin: 0;
+  color: #fff3c4;
+  font: italic 900 clamp(40px, 9vw, 104px)/1.02 "Arial Black", "Trebuchet MS", Impact, Arial, sans-serif;
+  letter-spacing: -1px;
+  text-shadow: 3px 3px 0 #6001d2, 6px 6px 0 #3a0a85, 0 0 40px rgba(255, 196, 80, .55);
+  animation: ny-pop 1s cubic-bezier(.2, 1.4, .4, 1) both, ny-glow 2.6s ease-in-out 1s infinite alternate;
+}
+.ny-year-big {
+  margin: 8px 0 0;
+  color: #ffd24a;
+  font: 900 clamp(34px, 7vw, 72px)/1 "Arial Black", Arial, sans-serif;
+  letter-spacing: .1em;
+  text-shadow: 0 0 26px rgba(255, 190, 60, .7);
+  animation: ny-pop 1s .25s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+@keyframes ny-pop { from { opacity: 0; transform: scale(.4) translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes ny-glow { from { filter: brightness(1); } to { filter: brightness(1.18); } }
+.ny-actions {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+.ny-actions button {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 999px;
+  background: rgba(20, 8, 40, .6);
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ny-actions button:hover { background: rgba(110, 40, 210, .8); }
+body.ny-open { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-overlay, .ny-hello-big, .ny-year-big { animation: none; }
+}
