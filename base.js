@@ -196,6 +196,36 @@
     themeSeparator(slot);
   }
 
+  /* Só aceita foto em data URL de imagem; qualquer outro valor vira a inicial do nome. */
+  function safeAvatar(url) {
+    return typeof url === 'string' && /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(url) && url.length < 200000
+      ? url
+      : '';
+  }
+
+  function fillHello(hello, user) {
+    var name = user.name || 'Visitante';
+    var avatar = document.createElement('span');
+    avatar.className = 'base-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    var photo = safeAvatar(user.avatar_url);
+    if (photo) {
+      var img = document.createElement('img');
+      img.alt = '';
+      img.src = photo;
+      avatar.appendChild(img);
+    } else {
+      avatar.textContent = (name.trim().charAt(0) || 'V').toUpperCase();
+    }
+    var label = document.createElement('span');
+    label.className = 'base-hello-name';
+    label.textContent = 'Olá, ' + name;
+    hello.textContent = '';
+    hello.appendChild(avatar);
+    hello.appendChild(label);
+    hello.title = 'Abrir Meu Yahoo! Core';
+  }
+
   function renderAccount() {
     var slots = $$('[data-base-account-slot]');
     if (!slots.length) return;
@@ -219,8 +249,7 @@
       var logged = !!state.user;
 
       if (logged) {
-        hello.textContent = 'Olá, ' + (state.user.name || 'Visitante');
-        hello.title = 'Abrir seu perfil no Respostas';
+        fillHello(hello, state.user);
       }
 
       enter.hidden = logged;

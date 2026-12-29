@@ -98,3 +98,9 @@ Projeto de fã, sem vínculo com o Yahoo.
 
 - Testar a virada na hora: abra `/?ny=now`
 - Testar a contagem curta: `/?ny=15` (termina em 15 segundos)
+
+## Meu Yahoo! Core, Termos e Privacidade
+
+- `meu.html` (`meu.js`, `meu.css`): foto, nome, senha, limpar favoritos/buscas e excluir a conta. A foto é salva em `profiles.avatar_url` (imagem pequena em data URL, como no Respostas).
+- `termos.html` e `privacidade.html`: textos modelo, não revisados por advogado.
+- Para o botão "Excluir minha conta" funcionar, rode `supabase/conta.sql` no SQL Editor do Supabase.

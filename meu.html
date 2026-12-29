@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){try{var t=localStorage.getItem('yc_theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <title>Meu Yahoo! Core — sua conta</title>
+  <meta name="description" content="Meu Yahoo! Core: foto, nome e configurações da sua conta.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/meu.css">
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+
+  <div id="page">
+    <header id="top">
+      <div class="masthead">
+        <a href="/" id="logo" aria-label="Yahoo! Core, página inicial">
+          <img src="/logo.png" alt="Yahoo! Core" width="230" height="53">
+        </a>
+        <div class="search-area">
+          <nav class="search-tabs" aria-label="Seções">
+            <a class="tab" href="/" data-search-tab="web">Web</a>
+            <a class="tab" href="games/">Games</a>
+            <a class="tab" href="/?t=images" data-search-tab="images">Imagens</a>
+            <a class="tab" href="/respostas.html">Respostas</a>
+            <span class="tab soon" title="Ainda não disponível">Vídeo</span>
+            <span class="tab soon" title="Ainda não disponível">Local</span>
+            <span class="tab soon" title="Ainda não disponível">Compras</span>
+            <span class="tab soon" title="Ainda não disponível">Mais</span>
+          </nav>
+          <form id="searchForm" action="/" method="get" role="search">
+            <label class="sr-only" for="q">Pesquisar na web</label>
+            <input type="search" name="q" id="q" autocomplete="off" placeholder="Pesquise na web">
+            <button type="submit">Buscar na web</button>
+          </form>
+        </div>
+      </div>
+      <div class="sub-bar">
+        <a href="/meu.html" class="sub-home">Meu Yahoo! Core</a>
+        <div class="sub-links">
+          <span data-base-account-slot></span>
+          <span class="sub-sep" aria-hidden="true">|</span>
+          <span class="sub-note">sua conta</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout meu-layout">
+      <aside class="rail rail-left" aria-label="Seções">
+        <section class="panel">
+          <div class="module-head side-head"><h2>Conta e documentos</h2></div>
+          <ul class="doc-nav">
+            <li><a href="/meu.html" aria-current="page" class="on">Meu Yahoo! Core</a></li>
+            <li><a href="/termos.html">Termos de serviço</a></li>
+            <li><a href="/privacidade.html">Política de privacidade</a></li>
+          </ul>
+        </section>
+      </aside>
+
+      <main id="main" class="main-col">
+        <section id="meuGuest" class="panel" aria-labelledby="guestTitle" hidden>
+          <div class="module-head"><h2 id="guestTitle">Meu Yahoo! Core</h2></div>
+          <div class="meu-body">
+            <p>Entre na sua conta para ver e editar sua foto, seu nome e as configurações. A conta é opcional: a busca e os jogos funcionam sem cadastro.</p>
+            <p class="meu-row">
+              <button type="button" class="meu-btn" id="guestEnter">Entrar</button>
+              <button type="button" class="meu-btn sec" id="guestCreate">Criar conta</button>
+            </p>
+          </div>
+        </section>
+
+        <div id="meuAccount" hidden>
+          <section class="panel" id="perfil" aria-labelledby="perfilTitle">
+            <div class="module-head"><h2 id="perfilTitle">Perfil</h2><span class="module-meta">aparece no Respostas</span></div>
+            <div class="meu-body">
+              <div class="meu-profile">
+                <div class="meu-photo" id="meuPhoto" aria-hidden="true"><img id="meuPhotoImg" alt="" hidden><span id="meuPhotoInitial">V</span></div>
+                <div class="meu-photo-actions">
+                  <label class="meu-btn" for="meuFile">Trocar foto</label>
+                  <input type="file" id="meuFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                  <button type="button" class="meu-btn sec" id="meuPhotoRemove">Remover foto</button>
+                  <p class="meu-hint">Qualquer imagem serve. A foto é recortada em quadrado e reduzida.</p>
+                </div>
+              </div>
+              <p class="meu-msg" id="msgPhoto" role="status" hidden></p>
+
+              <form id="nameForm" class="meu-form" novalidate>
+                <label for="meuName">Nome de exibição</label>
+                <div class="meu-row">
+                  <input type="text" id="meuName" maxlength="30" autocomplete="nickname">
+                  <button type="submit" class="meu-btn">Salvar nome</button>
+                </div>
+                <p class="meu-msg" id="msgName" role="status" hidden></p>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel" id="conta" aria-labelledby="contaTitle">
+            <div class="module-head"><h2 id="contaTitle">Conta</h2></div>
+            <dl class="meu-dl">
+              <dt>E-mail</dt><dd id="meuEmail">—</dd>
+              <dt>Tipo</dt><dd id="meuKind">—</dd>
+            </dl>
+            <form id="passForm" class="meu-form" novalidate hidden>
+              <h3>Trocar senha</h3>
+              <label for="meuPass1">Nova senha</label>
+              <input type="password" id="meuPass1" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+              <label for="meuPass2">Repita a nova senha</label>
+              <input type="password" id="meuPass2" minlength="6" autocomplete="new-password">
+              <div class="meu-row"><button type="submit" class="meu-btn">Trocar senha</button></div>
+              <p class="meu-msg" id="msgPass" role="status" hidden></p>
+            </form>
+          </section>
+
+          <section class="panel" id="navegador" aria-labelledby="navTitle">
+            <div class="module-head"><h2 id="navTitle">Neste navegador</h2><span class="module-meta">fica só no seu aparelho</span></div>
+            <dl class="meu-dl">
+              <dt>Favoritos</dt><dd><span id="meuFavCount">0</span> <button type="button" class="link-button" id="meuFavClear">limpar</button></dd>
+              <dt>Buscas recentes</dt><dd><span id="meuRecentCount">0</span> <button type="button" class="link-button" id="meuRecentClear">limpar</button></dd>
+            </dl>
+          </section>
+
+          <section class="panel" id="sair" aria-labelledby="sairTitle">
+            <div class="module-head"><h2 id="sairTitle">Sessão e dados</h2></div>
+            <div class="meu-body">
+              <p class="meu-row"><button type="button" class="meu-btn sec" id="meuLogout">Sair da conta</button></p>
+              <div id="dangerBox" hidden>
+                <h3>Excluir minha conta</h3>
+                <p>Apaga a conta, o perfil, a foto e as suas perguntas, respostas e votos no Respostas. Não dá para desfazer. Veja o que é guardado na <a href="/privacidade.html">Política de privacidade</a>.</p>
+                <form id="deleteForm" class="meu-form" novalidate>
+                  <label for="meuDelete">Para confirmar, digite EXCLUIR</label>
+                  <div class="meu-row">
+                    <input type="text" id="meuDelete" autocomplete="off" spellcheck="false">
+                    <button type="submit" class="meu-btn danger" id="meuDeleteBtn" disabled>Excluir conta</button>
+                  </div>
+                  <p class="meu-msg" id="msgDelete" role="status" hidden></p>
+                </form>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer id="foot">
+    <div class="foot-inner">
+      <p class="copy">© 2026 Yahoo! Core. Projeto independente, sem vínculo com o Yahoo. · <a href="/termos.html">Termos de serviço</a> · <a href="/privacidade.html">Política de privacidade</a></p>
+    </div>
+  </footer>
+
+  <script src="/base.js"></script>
+  <script src="/meu.js"></script>
+</body>
+</html>

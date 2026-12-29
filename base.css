@@ -13,12 +13,34 @@
 .base-account .link-button { white-space: nowrap; }
 
 .base-hello {
-  max-width: 180px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 200px;
+  font-weight: 700;
+}
+.base-hello-name {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 700;
 }
+.base-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--purple);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+.base-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html[data-theme="dark"] .base-avatar { color: #171321; }
 
 .base-signup {
   padding: 1px 7px;
@@ -155,6 +177,7 @@ body.base-auth-open { overflow: hidden; }
 .base-auth-submit:hover { background: linear-gradient(#8b36ef, #6b0fdd); }
 .base-auth-submit:disabled { opacity: .65; cursor: default; }
 
+.base-auth-note a { color: var(--link); }
 .base-auth-note {
   margin: 10px 0 0;
   color: var(--faint);

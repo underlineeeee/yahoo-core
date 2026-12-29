@@ -145,13 +145,13 @@ a:hover { color: var(--purple); }
 #searchForm {
   position: relative;
   display: flex;
+  gap: 6px;
   height: 30px;
 }
 #searchForm input {
   flex: 1;
   min-width: 0;
   border: 1px solid #9b9b9b;
-  border-right: 0;
   padding: 0 7px;
   background: #fff;
   color: var(--ink);
@@ -161,19 +161,23 @@ a:hover { color: var(--purple); }
   -webkit-appearance: none;
   appearance: none;
 }
-#searchForm:focus-within { box-shadow: 0 0 0 2px rgba(95, 1, 209, .22); }
+#searchForm input:focus { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(95, 1, 209, .22); }
 #searchForm input::placeholder { color: #6a6a6a; }
+/* botão roxo, liso (sem gradiente nem brilho) e com cantos arredondados */
 #searchForm button {
   flex: 0 0 124px;
-  border: 1px solid #b29d00;
-  background: linear-gradient(#ffe463, #f5c400);
-  color: #111;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple);
+  color: #fff;
   cursor: pointer;
   font-size: 12px;
   font-weight: 700;
+  transition: background .15s;
 }
-#searchForm button:hover { background: linear-gradient(#ffec87, #f9ce1b); }
-#searchForm button:active { background: linear-gradient(#f2c000, #dfb000); }
+#searchForm button:hover { background: var(--purple-dark); }
+#searchForm button:active { background: #3a0082; }
+#searchForm button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 
 .sub-bar {
   display: flex;
@@ -1087,6 +1091,8 @@ html[data-theme="dark"] .tab { color: var(--soft); }
 html[data-theme="dark"] .tab.on { color: var(--ink); }
 html[data-theme="dark"] .tab.soon { color: var(--faint); }
 html[data-theme="dark"] #searchForm input { background: #241a38; border-color: var(--line); }
+html[data-theme="dark"] #searchForm button { background: var(--purple); color: #171321; }
+html[data-theme="dark"] #searchForm button:hover { background: var(--purple-dark); }
 html[data-theme="dark"] .module-head { background: linear-gradient(#2a2040, #211936); border-bottom-color: var(--line); }
 html[data-theme="dark"] .module-date { color: var(--soft); }
 html[data-theme="dark"] .module-date::before { color: var(--faint); }
