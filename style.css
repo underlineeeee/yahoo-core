@@ -152,7 +152,8 @@ a:hover { color: var(--purple); }
   flex: 1;
   min-width: 0;
   border: 1px solid #9b9b9b;
-  padding: 0 7px;
+  border-radius: 8px;
+  padding: 0 12px;
   background: #fff;
   color: var(--ink);
   font-size: 13px;
@@ -165,7 +166,7 @@ a:hover { color: var(--purple); }
 #searchForm input::placeholder { color: #6a6a6a; }
 /* botão roxo, liso (sem gradiente nem brilho) e com cantos arredondados */
 #searchForm button {
-  flex: 0 0 124px;
+  flex: 0 0 96px;
   border: 0;
   border-radius: 8px;
   background: var(--purple);
@@ -1189,7 +1190,7 @@ html[data-theme="dark"] .noscript { background: #2e2610; border-color: #6b5716; 
   .tab { font-size: 11px; }
   #searchForm { height: 29px; }
   #searchForm button {
-    flex-basis: 108px;
+    flex-basis: 84px;
     padding: 0 8px;
     font-size: 11px;
   }

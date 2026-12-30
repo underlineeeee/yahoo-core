@@ -101,6 +101,5 @@ Projeto de fã, sem vínculo com o Yahoo.
 
 ## Meu Yahoo! Core, Termos e Privacidade
 
-- `meu.html` (`meu.js`, `meu.css`): foto, nome, senha, limpar favoritos/buscas e excluir a conta. A foto é salva em `profiles.avatar_url` (imagem pequena em data URL, como no Respostas).
+- `meu.html` (`meu.js`, `meu.css`): foto, nome, senha, limpar favoritos/buscas. A exclusão de conta está em manutenção na página (o `supabase/conta.sql` e a função ficam prontos para quando ativar). A foto é salva em `profiles.avatar_url` (imagem pequena em data URL, como no Respostas).
 - `termos.html` e `privacidade.html`: textos modelo, não revisados por advogado.
-- Para o botão "Excluir minha conta" funcionar, rode `supabase/conta.sql` no SQL Editor do Supabase.

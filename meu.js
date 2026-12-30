@@ -20,7 +20,7 @@
   }
 
   function clearMessages() {
-    ['msgPhoto', 'msgName', 'msgPass', 'msgDelete'].forEach(function (id) { say(id, ''); });
+    ['msgPhoto', 'msgName', 'msgPass'].forEach(function (id) { say(id, ''); });
   }
 
   function sb() { return auth.sb; }
@@ -178,28 +178,6 @@
     } finally { busy = false; }
   }
 
-  /* ---------- excluir conta ---------- */
-  async function onDelete(event) {
-    event.preventDefault();
-    if (busy || !sb()) return;
-    if ($('meuDelete').value.trim() !== 'EXCLUIR') return;
-    busy = true;
-    $('meuDeleteBtn').disabled = true;
-    try {
-      var result = await sb().rpc('delete_my_account');
-      if (result && result.error) {
-        say('msgDelete', /function|schema cache|not find/i.test(result.error.message)
-          ? 'A exclusão ainda não foi ativada no banco. Rode o arquivo supabase/conta.sql no Supabase.'
-          : 'Não deu para excluir agora: ' + result.error.message);
-        $('meuDeleteBtn').disabled = false;
-        return;
-      }
-      try { localStorage.removeItem('yc.respostas.user'); } catch (e) { /* tudo bem */ }
-      await auth.signOut();
-      location.href = '/';
-    } finally { busy = false; }
-  }
-
   /* ---------- neste navegador ---------- */
   function clearKey(key) {
     try { localStorage.removeItem(key); } catch (e) { /* tudo bem */ }
@@ -211,10 +189,6 @@
   $('meuPhotoRemove').addEventListener('click', onPhotoRemove);
   $('nameForm').addEventListener('submit', onName);
   $('passForm').addEventListener('submit', onPass);
-  $('deleteForm').addEventListener('submit', onDelete);
-  $('meuDelete').addEventListener('input', function () {
-    $('meuDeleteBtn').disabled = $('meuDelete').value.trim() !== 'EXCLUIR';
-  });
   $('meuLogout').addEventListener('click', function () { auth.signOut(); });
   $('meuFavClear').addEventListener('click', function () { clearKey('yc_favorites'); });
   $('meuRecentClear').addEventListener('click', function () { clearKey('yc_recent'); });
