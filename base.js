@@ -153,7 +153,10 @@
 
   function setTheme(theme) {
     var next = theme === 'dark' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = next;
+    var root = document.documentElement;
+    root.classList.add('yc-theme-fade');
+    setTimeout(function () { root.classList.remove('yc-theme-fade'); }, 600);
+    root.dataset.theme = next;
     try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* sem localStorage, tudo bem */ }
     renderThemeButtons();
   }

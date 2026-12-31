@@ -1585,3 +1585,46 @@ html[data-theme="dark"] .tab.on { background: none; color: var(--ink); }
   .tab { margin-right: 4px; font-size: 12px; }
   #searchForm { height: 36px; }
 }
+
+/* =====================================================================
+   Animações (respeitam "reduzir movimento" do sistema)
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* transições ao passar o mouse */
+  .panel, .cover, .thumb-art, .tab, .fav-list a, .site-name, .site-desc, .ico,
+  #searchForm input, #searchForm button, .base-signup, .meu-btn {
+    transition: transform .2s cubic-bezier(.2, .7, .2, 1), box-shadow .2s, background-color .2s,
+      border-color .2s, color .2s, opacity .2s;
+  }
+  .panel:hover { box-shadow: 0 2px 4px rgba(40, 20, 90, .05), 0 10px 28px rgba(40, 20, 90, .09); }
+  html[data-theme="dark"] .panel:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+  .cover:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(40, 20, 90, .25); }
+  .thumb:hover .thumb-art { transform: translateY(-2px) scale(1.04); }
+  .fav-list a:hover { padding-left: 18px; background: var(--surface); text-decoration: none; }
+  .fav-list a:hover .ico { transform: scale(1.1); }
+  .site-row:hover .site-name { transform: translateX(3px); display: inline-block; }
+  #searchForm input:focus { transform: scaleX(1.004); }
+  #searchForm button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(95, 1, 209, .35); }
+  #searchForm button:active, .base-signup:active, .meu-btn:active { transform: scale(.96); box-shadow: none; }
+  .base-signup:hover { transform: translateY(-1px); }
+
+  /* tema claro/escuro com transição suave */
+  html.yc-theme-fade body, html.yc-theme-fade .panel, html.yc-theme-fade .module-head,
+  html.yc-theme-fade #searchForm input, html.yc-theme-fade .tab, html.yc-theme-fade .foot-inner {
+    transition: background-color .45s, border-color .45s, color .45s;
+  }
+}
+
+/* luz que segue o cursor nos botões Referência / Código / Arquivo / Mídia */
+.thumb-art { position: relative; }
+.thumb-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 70px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+.thumb:hover .thumb-art::after,
+.thumb:focus-visible .thumb-art::after { opacity: 1; }
