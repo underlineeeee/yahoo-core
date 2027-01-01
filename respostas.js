@@ -493,7 +493,7 @@ async function init() {
   document.getElementById("askForm").addEventListener("submit", async function (e) {
     e.preventDefault();
     var title = document.getElementById("askTitle").value.trim();
-    if (!title) return;
+    if (title.length < 3) { document.getElementById("askTitle").focus(); return; }
     var name = document.getElementById("askName").value.trim() || (loginUser && loginUser.name) || "Anônimo";
     var category = document.getElementById("askCategory").value;
     var details = document.getElementById("askDetails").value.trim();
