@@ -1,8 +1,8 @@
 window.YCOnline = (function () {
   'use strict';
 
-  var SUPABASE_URL = 'https://udnoooixyldrfibvtyao.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_nOIz5yfVOrmN6sCxYHrpow_Ejup_uJh';
+  var SUPABASE_URL = 'https://yyizqxxffowdabthdgpo.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_JpBo-bfaSRWgHy0Tq4__gQ_qyhc_Ad8';
 
   var sb = null;
   try {
